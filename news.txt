@@ -1,0 +1,11 @@
+# NOVITÀ. Come aggiornare questo file
+# Ogni novità è un blocco, separato dagli altri da una riga vuota.
+# La prima riga del blocco è: data | titolo     (data nel formato AAAA-MM-GG)
+# Le righe dopo sono il testo. Le novità più recenti vanno in cima.
+# Le righe che iniziano con # sono note e non compaiono nel sito.
+
+2026-11-18 | Nuova lettera matematica
+modifica
+
+2026-11-10 | Altra cosa
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

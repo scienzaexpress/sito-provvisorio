@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scienza Express edizioni</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f3ec;
+    --card: #ffffff;
+    --fg: #1b2630;
+    --muted: #55626e;
+    --line: #dad5c9;
+    --accent: #c9431c;
+    --accent-fg: #ffffff;
+    --deep: #ece7db;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+  a { color: var(--accent); }
+  .ui { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  header { border-bottom: 1px solid var(--line); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 14px; }
+  .logo { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; }
+  .logo img { display: block; height: 46px; width: 46px; flex: none; }
+  .nome-logo { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; line-height: 1.05; }
+  .nome-logo small { display: block; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 3px; }
+  nav { display: flex; gap: 20px; font-size: 0.95rem; }
+  nav a { color: var(--fg); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-block: 56px; }
+  .eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.12; margin: 0 0 18px; text-wrap: balance; }
+  .hero p { font-size: 1.1rem; margin: 0 0 22px; max-width: 34em; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); text-decoration: none; padding: 12px 22px; border-radius: 4px; font-weight: 600; }
+  .btn:hover { filter: brightness(1.08); }
+  .hero img { width: 100%; height: auto; border-radius: 10px; display: block; }
+
+  section { padding-block: 44px; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.6rem; margin: 0 0 18px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; min-width: 0; }
+  .box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .box p { margin: 0 0 8px; }
+  .box p:last-child { margin-bottom: 0; }
+
+  .news article { padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .news article:first-child { padding-top: 0; }
+  .news article:last-child { border-bottom: 0; }
+  .news time { font-size: 0.85rem; color: var(--muted); }
+  .news h3 { margin: 2px 0 6px; font-size: 1.15rem; }
+  .news p { margin: 0 0 8px; }
+
+  footer { background: var(--deep); color: var(--muted); border-top: 1px solid var(--line); padding-block: 26px; font-size: 0.85rem; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 36px; }
+    .hero img { order: -1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top ui">
+    <a class="logo" href="#top" aria-label="Scienza Express edizioni">
+      <img src="img/logo.svg" alt="">
+      <span class="nome-logo">Scienza Express <small>edizioni</small></span>
+    </a>
+    <nav aria-label="Sezioni">
+      <a href="#novita">Novità</a>
+      <a href="#acquisti">Acquisti</a>
+      <a href="#catalogo">Catalogo</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow ui">Lorem ipsum</p>
+      <h1>Lorem ipsum dolor sit amet consectetur</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="btn ui" href="#acquisti">Lorem ipsum</a>
+    </div>
+    <img src="img/immagine.svg" alt="Segnaposto immagine">
+  </div>
+
+  <section id="novita">
+    <div class="wrap">
+      <div class="news" id="elenco-novita" aria-live="polite">
+        <p>Caricamento delle novità…</p>
+      </div>
+      <noscript><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></noscript>
+    </div>
+  </section>
+
+  <section id="acquisti">
+    <div class="wrap">
+      <h2>Acquisti</h2>
+      <div class="cols">
+        <!-- DA COMPLETARE con le istruzioni di acquisto concordate con Gessica Racca -->
+        <div class="box">
+          <h3>Lorem ipsum</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <div class="wrap">
+      <h2>Catalogo</h2>
+      <div class="box">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="wrap">
+      <h2>Contatti</h2>
+      <div class="cols">
+        <div class="box">
+          <h3>Lorem ipsum</h3>
+          <p><a href="#contatti">lorem@ipsum.it</a></p>
+          <!-- TELEFONO: aggiungere qui, per esempio <p>Tel. <a href="tel:+39...">...</a></p> -->
+        </div>
+        <div class="box">
+          <h3>Dolor sit amet</h3>
+          <p>Lorem ipsum dolor<br>Consectetur adipiscing 10<br>00000 Elit</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ui">
+  <div class="wrap">&copy; 2026 Lorem ipsum &middot; Dolor sit amet</div>
+</footer>
+
+<script>
+// Le novità arrivano dal file news.txt, nella stessa cartella della pagina.
+// Formato: un blocco per novità, separati da una riga vuota. Prima riga: "AAAA-MM-GG | Titolo".
+(function () {
+  var box = document.getElementById('elenco-novita');
+
+  function messaggio(testo) {
+    box.textContent = '';
+    var p = document.createElement('p');
+    p.textContent = testo;
+    box.appendChild(p);
+  }
+
+  function vuoto() { messaggio('Nessuna novità al momento.'); }
+
+  function errore() {
+    if (location.protocol === 'file:') {
+      messaggio('Anteprima: il browser non legge news.txt se la pagina è aperta direttamente dal file. Avviala con anteprima.sh, oppure pubblicala su un sito.');
+    } else {
+      messaggio('Non è stato possibile caricare le novità.');
+    }
+  }
+
+  function dataLeggibile(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return s;
+    var mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+    return parseInt(m[3], 10) + ' ' + mesi[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+
+  function leggi(testo) {
+    var righe = testo.replace(/\r/g, '').split('\n').filter(function (r) { return r.trim().charAt(0) !== '#'; });
+    return righe.join('\n').split(/\n\s*\n/).map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) {
+      var linee = b.split('\n');
+      var parti = linee[0].split('|');
+      var haData = parti.length > 1;
+      return {
+        data: haData ? parti[0].trim() : '',
+        titolo: (haData ? parti.slice(1).join('|') : linee[0]).trim(),
+        testo: linee.slice(1).join('\n').trim()
+      };
+    });
+  }
+
+  fetch('news.txt', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(function (buf) {
+      var novita = leggi(new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/, ''));
+      if (!novita.length) return vuoto();
+      box.textContent = '';
+      novita.forEach(function (n) {
+        var a = document.createElement('article');
+        if (n.data) {
+          var d = document.createElement('time');
+          d.className = 'ui';
+          d.setAttribute('datetime', n.data);
+          d.textContent = dataLeggibile(n.data);
+          a.appendChild(d);
+        }
+        var h = document.createElement('h3');
+        h.textContent = n.titolo;
+        a.appendChild(h);
+        n.testo.split(/\n+/).filter(Boolean).forEach(function (riga) {
+          var p = document.createElement('p');
+          p.textContent = riga;
+          a.appendChild(p);
+        });
+        box.appendChild(a);
+      });
+    })
+    .catch(errore);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="Segnaposto immagine">
+  <!-- SEGNAPOSTO: sostituire con una foto o un'illustrazione (img/immagine.jpg o .webp, aggiornando index.html) -->
+  <rect width="480" height="400" rx="10" fill="#e4e1d8"/>
+  <path d="M0 0 L480 400 M480 0 L0 400" stroke="#c9c5b9" stroke-width="2"/>
+  <rect x="150" y="170" width="180" height="60" rx="4" fill="#e4e1d8"/>
+  <text x="240" y="208" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#6b6a63">Immagine 480 × 400</text>
+</svg>
