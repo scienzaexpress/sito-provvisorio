@@ -4,8 +4,5 @@
 # Le righe dopo sono il testo. Le novità più recenti vanno in cima.
 # Le righe che iniziano con # sono note e non compaiono nel sito.
 
-2026-11-18 | Nuova lettera matematica
-modifica
-
-2026-11-10 | Altra cosa
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+2026-11-18 | Nuova Lettera Matematica: Una paura che diventa benedizione + Gli inganni dell'intuizione
+Daniele Gouthier e Samuele Maschio
