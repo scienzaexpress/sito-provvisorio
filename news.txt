@@ -2,7 +2,10 @@
 # Ogni novità è un blocco, separato dagli altri da una riga vuota.
 # La prima riga del blocco è: data | titolo     (data nel formato AAAA-MM-GG)
 # Le righe dopo sono il testo. Le novità più recenti vanno in cima.
+# Righe facoltative: "link: https://..." rende cliccabili titolo e immagine; "immagine: img/nome.jpg" mette l'immagine a sinistra.
 # Le righe che iniziano con # sono note e non compaiono nel sito.
 
 2026-11-18 | Nuova Lettera Matematica: Una paura che diventa benedizione + Gli inganni dell'intuizione
 Daniele Gouthier e Samuele Maschio
+link: https://nuovaletteramatematica.substack.com/p/una-paura-che-diventa-benedizione
+immagine: img/nlm-paura-benedizione.jpg

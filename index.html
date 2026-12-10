@@ -62,6 +62,11 @@
   .news time { font-size: 0.85rem; color: var(--muted); }
   .news h3 { margin: 2px 0 6px; font-size: 1.15rem; }
   .news p { margin: 0 0 8px; }
+  .news article.con-immagine { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .news .copertina img { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 6px; }
+  .news h3 a { color: inherit; text-decoration: none; }
+  .news h3 a:hover { color: var(--accent); }
+  @media (max-width: 480px) { .news article.con-immagine { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; } .news .copertina img { width: 80px; height: 80px; } }
 
   .hero a.immagine { display: block; }
   .stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 14px; }
@@ -110,7 +115,7 @@
       <p>Leggi gratis il pezzo di Nuova Lettera Matematica scritto da Rocco Dedda.</p>
       <a class="btn ui" href="https://nuovaletteramatematica.substack.com/account?utm_source=footer&amp;utm_medium=web" target="_blank" rel="noopener">Iscriviti</a>
     </div>
-    <a class="immagine" href="https://nuovaletteramatematica.substack.com/p/una-paura-che-diventa-benedizione" target="_blank" rel="noopener">
+    <a class="immagine" href="https://nuovaletteramatematica.substack.com/p/gli-errori-in-matematica-impariamo" target="_blank" rel="noopener">
       <img src="img/nlm-errori.jpg" width="480" height="400" alt="Gli errori in matematica: impariamo ad accoglierli, su Nuova Lettera Matematica">
     </a>
   </div>
@@ -190,6 +195,7 @@
 <script>
 // Le novità arrivano dal file news.txt, nella stessa cartella della pagina.
 // Formato: un blocco per novità, separati da una riga vuota. Prima riga: "AAAA-MM-GG | Titolo".
+// Righe facoltative: "link: https://..." e "immagine: img/nome.jpg".
 (function () {
   var box = document.getElementById('elenco-novita');
 
@@ -223,10 +229,19 @@
       var linee = b.split('\n');
       var parti = linee[0].split('|');
       var haData = parti.length > 1;
+      var link = '', immagine = '', testo = [];
+      linee.slice(1).forEach(function (r) {
+        var m = /^\s*(link|immagine)\s*:\s*(\S+)\s*$/i.exec(r);
+        if (m && m[1].toLowerCase() === 'link') link = m[2];
+        else if (m) immagine = m[2];
+        else testo.push(r);
+      });
       return {
         data: haData ? parti[0].trim() : '',
         titolo: (haData ? parti.slice(1).join('|') : linee[0]).trim(),
-        testo: linee.slice(1).join('\n').trim()
+        testo: testo.join('\n').trim(),
+        link: /^https?:\/\//.test(link) ? link : '',
+        immagine: immagine
       };
     });
   }
@@ -238,7 +253,26 @@
       if (!novita.length) return vuoto();
       box.textContent = '';
       novita.forEach(function (n) {
-        var a = document.createElement('article');
+        var art = document.createElement('article');
+        var a = art;
+        function collegato(figlio) {
+          if (!n.link) return figlio;
+          var l = document.createElement('a');
+          l.href = n.link; l.target = '_blank'; l.rel = 'noopener';
+          l.appendChild(figlio);
+          return l;
+        }
+        if (n.immagine) {
+          art.className = 'con-immagine';
+          var img = document.createElement('img');
+          img.src = n.immagine; img.alt = ''; img.loading = 'lazy'; img.width = 120; img.height = 120;
+          var c = collegato(img);
+          c.className = 'copertina';
+          if (c === img) { c = document.createElement('div'); c.className = 'copertina'; c.appendChild(img); }
+          art.appendChild(c);
+          a = document.createElement('div');
+          art.appendChild(a);
+        }
         if (n.data) {
           var d = document.createElement('time');
           d.className = 'ui';
@@ -247,14 +281,14 @@
           a.appendChild(d);
         }
         var h = document.createElement('h3');
-        h.textContent = n.titolo;
+        h.appendChild(collegato(document.createTextNode(n.titolo)));
         a.appendChild(h);
         n.testo.split(/\n+/).filter(Boolean).forEach(function (riga) {
           var p = document.createElement('p');
           p.textContent = riga;
           a.appendChild(p);
         });
-        box.appendChild(a);
+        box.appendChild(art);
       });
     })
     .catch(errore);
